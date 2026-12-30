@@ -100,6 +100,28 @@
             color: #087f5b;
             text-decoration: none;
         }
+
+        button:disabled {
+            cursor: wait;
+            opacity: .85;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 3px solid rgba(255,255,255,.4);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: putar .8s linear infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes putar {
+            to {
+                transform: rotate(360deg);
+            }
+        }
     </style>
 </head>
 
@@ -207,6 +229,30 @@
     </div>
 
 </div>
+
+<script>
+const daftarForm = document.querySelector('form');
+const btnDaftar = daftarForm.querySelector('button[type="submit"]');
+const teksAsli = btnDaftar.innerHTML;
+
+daftarForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    btnDaftar.disabled = true;
+    btnDaftar.innerHTML = '<span class="spinner" role="status" aria-label="Mendaftar"></span>';
+
+    // ditahan 1 detik supaya spinner terlihat
+    setTimeout(function () {
+        daftarForm.submit();
+    }, 1000);
+});
+
+// kembalikan tombol kalau pengguna menekan "Back" di browser
+window.addEventListener('pageshow', function () {
+    btnDaftar.disabled = false;
+    btnDaftar.innerHTML = teksAsli;
+});
+</script>
 
 </body>
 </html>

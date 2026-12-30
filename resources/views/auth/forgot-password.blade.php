@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -71,6 +70,7 @@
 
         button {
             width: 100%;
+            min-height: 42px;
             padding: 13px;
             background: #087f5b;
             color: white;
@@ -82,6 +82,28 @@
 
         button:hover {
             background: #056b4d;
+        }
+
+        button:disabled {
+            cursor: wait;
+            opacity: .85;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255,255,255,.4);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: putar .8s linear infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes putar {
+            to {
+                transform: rotate(360deg);
+            }
         }
 
         .back {
@@ -132,7 +154,7 @@
         </div>
     @endif
 
-    <form action="{{ route('password.email') }}" method="POST">
+    <form action="{{ route('password.email') }}" method="POST" id="resetForm">
         @csrf
 
         <label>Email Terdaftar</label>
@@ -145,7 +167,7 @@
             required
         >
 
-        <button type="submit">
+        <button type="submit" id="btnReset">
             Kirim Link Reset Password
         </button>
     </form>
@@ -155,6 +177,24 @@
     </a>
 
 </div>
+
+<script>
+const resetForm = document.getElementById('resetForm');
+const btnReset = document.getElementById('btnReset');
+const teksAsli = btnReset.innerHTML;
+
+// Ganti tulisan tombol dengan lingkaran berputar saat form dikirim
+resetForm.addEventListener('submit', function () {
+    btnReset.disabled = true;
+    btnReset.innerHTML = '<span class="spinner" role="status" aria-label="Mengirim"></span>';
+});
+
+// Kembalikan tombol kalau pengguna menekan "Back" di browser
+window.addEventListener('pageshow', function () {
+    btnReset.disabled = false;
+    btnReset.innerHTML = teksAsli;
+});
+</script>
 
 </body>
 </html>

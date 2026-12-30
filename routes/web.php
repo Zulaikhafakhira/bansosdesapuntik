@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -30,228 +31,236 @@ use App\Http\Controllers\PetugasVerifikasiKriteriaController;
 
 use App\Http\Controllers\PublikBansosController;
 
+
 // =====================================================
-// HALAMAN UTAMA / BERANDA PUBLIK
+// 1. BERANDA PUBLIK
 // =====================================================
 
 Route::get('/', function () {
     return view('beranda');
 })->name('beranda');
 
-// =====================================================
-// LAYANAN PUBLIK BANSOS DESA PUNTIK
-// BISA DIAKSES TANPA LOGIN
-// =====================================================
-
-// 1. Data Masyarakat
-Route::get(
-    '/data-masyarakat',
-    [PublikBansosController::class, 'dataMasyarakat']
-)->name('publik.data-masyarakat');
-
-// 2. Informasi Bantuan
-Route::get(
-    '/informasi-bantuan',
-    [PublikBansosController::class, 'informasiBantuan']
-)->name('publik.informasi-bantuan');
-
-// 3. Cek Bansos
-Route::get(
-    '/cek-bansos',
-    [PublikBansosController::class, 'cekBansos']
-)->name('publik.cek-bansos');
 
 // =====================================================
-// AUTHENTICATION
+// 2. LAYANAN PUBLIK BANSOS DESA PUNTIK
 // =====================================================
 
-// Login
-Route::get('/login', [AuthController::class, 'showLogin'])
-    ->name('login');
+Route::controller(PublikBansosController::class)->group(function () {
 
-Route::post('/login', [AuthController::class, 'login'])
-    ->name('login.process');
+    Route::get('/data-masyarakat', 'dataMasyarakat')
+        ->name('publik.data-masyarakat');
 
-// Register
-Route::get('/register', [AuthController::class, 'showRegister'])
-    ->name('register');
+    Route::get('/informasi-bantuan', 'informasiBantuan')
+        ->name('publik.informasi-bantuan');
 
-Route::post('/register', [AuthController::class, 'register'])
-    ->name('register.process');
-
-// Logout
-Route::post('/logout', [AuthController::class, 'logout'])
-    ->name('logout');
-
-// =====================================================
-// FORGOT PASSWORD
-// =====================================================
-
-Route::get(
-    '/forgot-password',
-    [AuthController::class, 'showForgotPassword']
-)->name('password.request');
-
-Route::post(
-    '/forgot-password',
-    [AuthController::class, 'sendResetLink']
-)->name('password.email');
-
-Route::get(
-    '/reset-password/{token}',
-    [AuthController::class, 'showResetPassword']
-)->name('password.reset');
-
-Route::post(
-    '/reset-password',
-    [AuthController::class, 'resetPassword']
-)->name('password.update');
-
-// =====================================================
-// ADMIN
-// =====================================================
-
-Route::middleware(['auth', 'role:admin'])->group(function () {
-
-    // Dashboard Admin
-    Route::get(
-        '/admin/dashboard',
-        [DashboardController::class, 'admin']
-    )->name('admin.dashboard');
-
-    // Data Penduduk
-    Route::resource('penduduk', PendudukController::class);
-
-    // Jenis Bantuan
-    Route::resource('jenis-bantuan', JenisBantuanController::class);
-
-    // Data Kriteria
-    Route::resource('kriteria', KriteriaController::class);
-
-    // Penerima Bantuan
-    Route::resource('penerima-bantuan', PenerimaBantuanController::class);
-
-    // Pengajuan Bantuan Admin
-    Route::resource('pengajuan', PengajuanController::class);
-
-    // Laporan Admin
-    Route::get(
-        '/laporan',
-        [LaporanController::class, 'index']
-    )->name('laporan.index');
-
-    // Export Laporan Admin
-    Route::get(
-        '/laporan/export',
-        [LaporanController::class, 'export']
-    )->name('laporan.export');
-
-    // =============================================
-    // AKUN MASYARAKAT
-    // =============================================
-
-    Route::get(
-        '/akun-masyarakat',
-        [AkunMasyarakatController::class, 'index']
-    )->name('akun-masyarakat.index');
-
-    Route::get(
-        '/akun-masyarakat/create',
-        [AkunMasyarakatController::class, 'create']
-    )->name('akun-masyarakat.create');
-
-    Route::post(
-        '/akun-masyarakat',
-        [AkunMasyarakatController::class, 'store']
-    )->name('akun-masyarakat.store');
-
-    Route::get(
-        '/akun-masyarakat/{user}',
-        [AkunMasyarakatController::class, 'show']
-    )->name('akun-masyarakat.show');
-
-    Route::delete(
-        '/akun-masyarakat/{user}',
-        [AkunMasyarakatController::class, 'destroy']
-    )->name('akun-masyarakat.destroy');
-
-    // =============================================
-    // AKUN PETUGAS
-    // =============================================
-
-    Route::get(
-        '/akun-petugas',
-        [AkunPetugasController::class, 'index']
-    )->name('akun-petugas.index');
-
-    Route::get(
-        '/akun-petugas/create',
-        [AkunPetugasController::class, 'create']
-    )->name('akun-petugas.create');
-
-    Route::post(
-        '/akun-petugas',
-        [AkunPetugasController::class, 'store']
-    )->name('akun-petugas.store');
-
-    Route::get(
-        '/akun-petugas/{user}',
-        [AkunPetugasController::class, 'show']
-    )->name('akun-petugas.show');
-
-    Route::delete(
-        '/akun-petugas/{user}',
-        [AkunPetugasController::class, 'destroy']
-    )->name('akun-petugas.destroy');
+    Route::get('/cek-bansos', 'cekBansos')
+        ->name('publik.cek-bansos');
 
 });
 
+
 // =====================================================
-// PETUGAS
+// 3. AUTHENTICATION
 // =====================================================
 
-Route::middleware(['auth', 'role:petugas'])->group(function () {
+Route::controller(AuthController::class)->group(function () {
 
-    // Dashboard Petugas
-    Route::get(
-        '/petugas/dashboard',
-        [PetugasDashboardController::class, 'index']
-    )->name('petugas.dashboard');
+    // Login
+    Route::get('/login', 'showLogin')
+        ->name('login');
 
-    // Penerima Bantuan Petugas
-    Route::resource(
-        'petugas/penerima-bantuan',
-        PenerimaBantuanController::class
-    )->names('petugas.penerima-bantuan');
+    Route::post('/login', 'login')
+        ->name('login.process');
 
-    // Pengajuan Bantuan Petugas
-    Route::resource(
-        'petugas/pengajuan',
-        PengajuanController::class
-    )->names('petugas.pengajuan');
+    // Register
+    Route::get('/register', 'showRegister')
+        ->name('register');
 
-    // Verifikasi Kriteria
-    Route::get(
-        '/petugas/verifikasi-kriteria',
-        [PetugasVerifikasiKriteriaController::class, 'index']
-    )->name('petugas.verifikasi-kriteria.index');
+    Route::post('/register', 'register')
+        ->name('register.process');
 
-    // Laporan Petugas
-    Route::get(
-        '/petugas/laporan',
-        [PetugasLaporanController::class, 'index']
-    )->name('petugas.laporan.index');
+    // Logout
+    Route::post('/logout', 'logout')
+        ->middleware('auth')
+        ->name('logout');
 
-    // Export Laporan
-    Route::get(
-        '/petugas/laporan/export',
-        [PetugasLaporanController::class, 'export']
-    )->name('petugas.laporan.export');
+    // Forgot Password
+    Route::get('/forgot-password', 'showForgotPassword')
+        ->name('password.request');
+
+    Route::post('/forgot-password', 'sendResetLink')
+        ->name('password.email');
+
+    // Reset Password
+    Route::get('/reset-password/{token}', 'showResetPassword')
+        ->name('password.reset');
+
+    Route::post('/reset-password', 'resetPassword')
+        ->name('password.update');
 
 });
 
+
 // =====================================================
-// MASYARAKAT
+// 4. ADMIN
+// =====================================================
+
+Route::middleware(['auth', 'role:admin'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+
+        // Dashboard Admin
+        Route::get('/dashboard', [DashboardController::class, 'admin'])
+            ->name('dashboard');
+
+
+        // ---------------------------------------------
+        // DATA MASTER
+        // ---------------------------------------------
+
+        Route::resource('penduduk', PendudukController::class);
+
+        Route::resource('jenis-bantuan', JenisBantuanController::class);
+
+        Route::resource('kriteria', KriteriaController::class);
+
+
+        // ---------------------------------------------
+        // PENERIMA BANTUAN
+        // ---------------------------------------------
+
+        Route::resource(
+            'penerima-bantuan',
+            PenerimaBantuanController::class
+        );
+
+
+        // ---------------------------------------------
+        // PENGAJUAN BANTUAN
+        // ---------------------------------------------
+
+        Route::resource('pengajuan', PengajuanController::class);
+
+
+        // ---------------------------------------------
+        // LAPORAN
+        // ---------------------------------------------
+
+        Route::get('/laporan', [LaporanController::class, 'index'])
+            ->name('laporan.index');
+
+        Route::get('/laporan/export', [LaporanController::class, 'export'])
+            ->name('laporan.export');
+
+
+        // ---------------------------------------------
+        // AKUN MASYARAKAT
+        // ---------------------------------------------
+
+        Route::resource(
+            'akun-masyarakat',
+            AkunMasyarakatController::class
+        )->only([
+            'index',
+            'create',
+            'store',
+            'show',
+            'destroy'
+        ]);
+
+
+        // ---------------------------------------------
+        // AKUN PETUGAS
+        // ---------------------------------------------
+
+        Route::resource(
+            'akun-petugas',
+            AkunPetugasController::class
+        )->only([
+            'index',
+            'create',
+            'store',
+            'show',
+            'destroy'
+        ]);
+
+});
+
+
+// =====================================================
+// 5. PETUGAS
+// =====================================================
+
+Route::middleware(['auth', 'role:petugas'])
+    ->prefix('petugas')
+    ->name('petugas.')
+    ->group(function () {
+
+        // ---------------------------------------------
+        // DASHBOARD PETUGAS
+        // ---------------------------------------------
+
+        Route::get('/dashboard', [PetugasDashboardController::class, 'index'])
+            ->name('dashboard');
+
+
+        // ---------------------------------------------
+        // DATA MASTER PETUGAS
+        // ---------------------------------------------
+
+        Route::resource('penduduk', PendudukController::class);
+
+        Route::resource('jenis-bantuan', JenisBantuanController::class);
+
+        Route::resource('kriteria', KriteriaController::class);
+
+
+        // ---------------------------------------------
+        // PENERIMA BANTUAN
+        // ---------------------------------------------
+
+        Route::resource(
+            'penerima-bantuan',
+            PenerimaBantuanController::class
+        );
+
+
+        // ---------------------------------------------
+        // PENGAJUAN BANTUAN
+        // ---------------------------------------------
+
+        Route::resource(
+            'pengajuan',
+            PengajuanController::class
+        );
+
+
+        // ---------------------------------------------
+        // VERIFIKASI KRITERIA
+        // ---------------------------------------------
+
+        Route::get(
+            '/verifikasi-kriteria',
+            [PetugasVerifikasiKriteriaController::class, 'index']
+        )->name('verifikasi-kriteria.index');
+
+
+        // ---------------------------------------------
+        // LAPORAN PETUGAS
+        // ---------------------------------------------
+
+        Route::get('/laporan', [PetugasLaporanController::class, 'index'])
+            ->name('laporan.index');
+
+        Route::get('/laporan/export', [PetugasLaporanController::class, 'export'])
+            ->name('laporan.export');
+
+});
+
+
+// =====================================================
+// 6. MASYARAKAT
 // =====================================================
 
 Route::middleware(['auth', 'role:masyarakat'])
@@ -259,18 +268,19 @@ Route::middleware(['auth', 'role:masyarakat'])
     ->name('masyarakat.')
     ->group(function () {
 
-        // =============================================
+        // ---------------------------------------------
         // DASHBOARD MASYARAKAT
-        // =============================================
+        // ---------------------------------------------
 
         Route::get(
             '/dashboard',
             [MasyarakatDashboardController::class, 'index']
         )->name('dashboard');
 
-        // =============================================
+
+        // ---------------------------------------------
         // PENGAJUAN BANTUAN
-        // =============================================
+        // ---------------------------------------------
 
         Route::get(
             '/pengajuan',
@@ -292,18 +302,20 @@ Route::middleware(['auth', 'role:masyarakat'])
             [MasyarakatPengajuanController::class, 'show']
         )->name('pengajuan.show');
 
-        // =============================================
+
+        // ---------------------------------------------
         // STATUS PENGAJUAN
-        // =============================================
+        // ---------------------------------------------
 
         Route::get(
             '/status-pengajuan',
             [MasyarakatStatusPengajuanController::class, 'index']
         )->name('status-pengajuan');
 
-        // =============================================
+
+        // ---------------------------------------------
         // PROFIL MASYARAKAT
-        // =============================================
+        // ---------------------------------------------
 
         Route::get(
             '/profile',
@@ -320,7 +332,8 @@ Route::middleware(['auth', 'role:masyarakat'])
             [MasyarakatProfileController::class, 'updatePassword']
         )->name('profile.password');
 
-    });
+});
+
 
 // =====================================================
 // SELESAI ROUTES

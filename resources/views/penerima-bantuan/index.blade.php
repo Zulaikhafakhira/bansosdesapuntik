@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Penerima Bantuan - Bansos Desa</title>
+    <title>Penerima Bantuan | Bansos Desa</title>
 
     <style>
         * {
@@ -16,18 +17,17 @@
         body {
             font-family: Arial, sans-serif;
             background: #f4f7f6;
-            color: #333;
+            color: #26332e;
         }
 
         .sidebar {
             position: fixed;
-            left: 0;
-            top: 0;
             width: 250px;
             height: 100vh;
             background: #087f5b;
             color: white;
             padding: 25px 15px;
+            overflow-y: auto;
         }
 
         .brand {
@@ -57,13 +57,13 @@
         .brand p {
             font-size: 12px;
             opacity: .8;
-            margin-top: 3px;
+            margin-top: 4px;
         }
 
         .menu-title {
             font-size: 11px;
             opacity: .65;
-            margin: 20px 10px 8px;
+            margin: 22px 10px 9px;
         }
 
         .menu a {
@@ -73,7 +73,7 @@
             padding: 12px 14px;
             border-radius: 8px;
             margin-bottom: 4px;
-            font-size: 14px;
+            font-size: 13px;
         }
 
         .menu a:hover,
@@ -97,11 +97,11 @@
         }
 
         .header h1 {
-            font-size: 20px;
+            font-size: 19px;
         }
 
         .user {
-            font-size: 14px;
+            font-size: 13px;
             color: #666;
         }
 
@@ -113,31 +113,25 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
+            gap: 15px;
         }
 
         .page-title h2 {
-            font-size: 22px;
+            font-size: 23px;
         }
 
         .page-title p {
-            margin-top: 5px;
-            color: #777;
+            margin-top: 7px;
+            color: #888;
             font-size: 13px;
-        }
-
-        .card {
-            background: white;
-            border-radius: 12px;
-            padding: 22px;
-            box-shadow: 0 2px 8px rgba(0,0,0,.04);
         }
 
         .btn {
             display: inline-block;
-            padding: 9px 14px;
+            padding: 10px 14px;
             border-radius: 7px;
-            border: 0;
+            border: none;
             text-decoration: none;
             cursor: pointer;
             font-size: 12px;
@@ -146,6 +140,10 @@
         .btn-primary {
             background: #087f5b;
             color: white;
+        }
+
+        .btn-primary:hover {
+            background: #056b4d;
         }
 
         .btn-detail {
@@ -163,53 +161,129 @@
             color: #c0392b;
         }
 
-        .alert {
-            background: #dff6ec;
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,.04);
+            border-left: 4px solid #087f5b;
+        }
+
+        .stat-card h3 {
+            font-size: 12px;
+            color: #888;
+            font-weight: normal;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h2 {
+            font-size: 26px;
             color: #087f5b;
-            padding: 12px 15px;
+        }
+
+        .stat-card.menunggu {
+            border-color: #e0a800;
+        }
+
+        .stat-card.menunggu h2 {
+            color: #d69e00;
+        }
+
+        .stat-card.ditolak {
+            border-color: #dc3545;
+        }
+
+        .stat-card.ditolak h2 {
+            color: #c0392b;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 2px 8px rgba(0,0,0,.04);
+        }
+
+        .filter {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+        }
+
+        .filter input,
+        .filter select {
+            padding: 11px 13px;
+            border: 1px solid #ddd;
             border-radius: 7px;
-            margin-bottom: 20px;
-            font-size: 13px;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .filter input {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .filter select {
+            min-width: 150px;
+            background: white;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
+            min-width: 750px;
         }
 
         th {
             text-align: left;
-            padding: 13px;
+            padding: 14px;
             background: #f7f9f8;
             font-size: 12px;
             color: #555;
         }
 
         td {
-            padding: 13px;
+            padding: 14px;
             border-bottom: 1px solid #eee;
-            font-size: 13px;
+            font-size: 12px;
+        }
+
+        tr:hover td {
+            background: #fafdfb;
         }
 
         .badge {
             display: inline-block;
-            padding: 5px 10px;
+            padding: 6px 11px;
             border-radius: 20px;
             font-size: 11px;
             font-weight: bold;
         }
 
-        .menunggu {
-            background: #fff3cd;
-            color: #856404;
-        }
-
-        .diterima {
+        .badge.diterima {
             background: #dff6ec;
             color: #087f5b;
         }
 
-        .ditolak {
+        .badge.menunggu {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .badge.ditolak {
             background: #fbe4e4;
             color: #c0392b;
         }
@@ -217,10 +291,91 @@
         .actions {
             display: flex;
             gap: 5px;
+            align-items: center;
         }
 
         .actions form {
             display: inline;
+        }
+
+        .alert {
+            background: #dff6ec;
+            color: #087f5b;
+            padding: 13px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .pagination {
+            margin-top: 20px;
+        }
+
+        .pagination nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        @media(max-width: 1000px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 700px) {
+            .sidebar {
+                width: 70px;
+                padding: 20px 8px;
+            }
+
+            .brand {
+                justify-content: center;
+                padding: 0;
+            }
+
+            .brand > div:last-child,
+            .menu-title {
+                display: none;
+            }
+
+            .menu a {
+                font-size: 0;
+                text-align: center;
+                padding: 13px 5px;
+            }
+
+            .content {
+                margin-left: 70px;
+            }
+
+            .main {
+                padding: 15px;
+            }
+
+            .header {
+                padding: 0 15px;
+            }
+
+            .page-title {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-card h2 {
+                font-size: 22px;
+            }
         }
     </style>
 </head>
@@ -231,7 +386,6 @@
 
     <div class="brand">
         <div class="brand-icon">🌿</div>
-
         <div>
             <h2>Bansos Desa</h2>
             <p>Panel Administrator</p>
@@ -242,23 +396,15 @@
 
         <div class="menu-title">MENU UTAMA</div>
 
-        <a href="{{ route('admin.dashboard') }}">
-            🏠 Dashboard
-        </a>
+        <a href="{{ route('admin.dashboard') }}">🏠 Dashboard</a>
 
         <div class="menu-title">DATA MASTER</div>
 
-        <a href="{{ route('penduduk.index') }}">
-            👥 Data Penduduk
-        </a>
+        <a href="{{ route('penduduk.index') }}">👥 Data Penduduk</a>
 
-        <a href="{{ route('jenis-bantuan.index') }}">
-            🎁 Jenis Bantuan
-        </a>
+        <a href="{{ route('jenis-bantuan.index') }}">🎁 Jenis Bantuan</a>
 
-        <a href="#">
-            📋 Kriteria
-        </a>
+        <a href="#">📋 Kriteria</a>
 
         <div class="menu-title">DATA BANTUAN</div>
 
@@ -266,70 +412,58 @@
             📦 Penerima Bantuan
         </a>
 
-        <a href="{{ route('pengajuan.index') }}">
-            📝 Pengajuan Bantuan
-        </a>
+        <a href="{{ route('pengajuan.index') }}">📝 Pengajuan Bantuan</a>
 
         <div class="menu-title">AKUN</div>
 
-        <a href="{{ route('akun-masyarakat.index') }}">
-            👤 Akun Masyarakat
-        </a>
+        <a href="{{ route('akun-masyarakat.index') }}">👤 Akun Masyarakat</a>
 
-        <a href="{{ route('akun-petugas.index') }}">
-            👨‍💼 Akun Petugas
-        </a>
+        <a href="{{ route('akun-petugas.index') }}">👨‍💼 Akun Petugas</a>
 
         <div class="menu-title">LAPORAN</div>
 
-        <a href="{{ route('laporan.index') }}">
-            📊 Laporan
-        </a>
+        <a href="{{ route('laporan.index') }}">📊 Laporan</a>
 
-        <form action="{{ route('logout') }}" method="POST" style="margin-top:10px;">
+        <form action="{{ route('logout') }}" method="POST">
             @csrf
-
             <button type="submit"
-                    style="width:100%; border:0; background:transparent; color:white; text-align:left; padding:12px 14px; cursor:pointer; font-size:14px;">
+                style="width:100%; border:0; background:transparent; color:white; text-align:left; padding:12px 14px; cursor:pointer; font-size:13px;">
                 🚪 Keluar
             </button>
         </form>
 
     </nav>
-
 </aside>
-
 
 <div class="content">
 
     <header class="header">
-
         <h1>Penerima Bantuan</h1>
 
         <div class="user">
             {{ auth()->user()->name ?? 'Administrator' }}
         </div>
-
     </header>
-
 
     <main class="main">
 
         @if(session('success'))
             <div class="alert">
-                {{ session('success') }}
+                ✓ {{ session('success') }}
             </div>
         @endif
 
+        @if($errors->any())
+            <div class="alert" style="background:#fbe4e4;color:#c0392b;">
+                {{ $errors->first() }}
+            </div>
+        @endif
 
         <div class="page-title">
 
             <div>
                 <h2>Daftar Penerima Bantuan</h2>
-
-                <p>
-                    Kelola data masyarakat penerima bantuan sosial.
-                </p>
+                <p>Kelola data masyarakat penerima bantuan sosial desa.</p>
             </div>
 
             <a href="{{ route('penerima-bantuan.create') }}"
@@ -339,128 +473,207 @@
 
         </div>
 
+        <!-- Statistik -->
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <h3>Total Penerima</h3>
+                <h2>{{ $jumlahPenerima }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Bantuan Diterima</h3>
+                <h2>{{ $jumlahDiterima }}</h2>
+            </div>
+
+            <div class="stat-card menunggu">
+                <h3>Menunggu</h3>
+                <h2>{{ $jumlahMenunggu }}</h2>
+            </div>
+
+            <div class="stat-card ditolak">
+                <h3>Ditolak</h3>
+                <h2>{{ $jumlahDitolak }}</h2>
+            </div>
+
+        </div>
+
+        <!-- Tabel penerima -->
 
         <div class="card">
 
-            <table>
+            <form action="{{ route('penerima-bantuan.index') }}"
+                  method="GET"
+                  class="filter">
 
-                <thead>
-                    <tr>
-                        <th>No</th>
-                        <th>NIK</th>
-                        <th>Nama Penduduk</th>
-                        <th>Jenis Bantuan</th>
-                        <th>Tanggal Terima</th>
-                        <th>Status</th>
-                        <th>Aksi</th>
-                    </tr>
-                </thead>
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Cari nama atau NIK penduduk..."
+                    value="{{ request('search') }}"
+                >
 
-                <tbody>
+                <select name="jenis_bantuan_id">
+                    <option value="">Semua Jenis Bantuan</option>
 
-                @forelse($penerimaBantuans as $penerima)
+                    @foreach($jenisBantuan as $jenis)
+                        <option value="{{ $jenis->id }}"
+                            {{ request('jenis_bantuan_id') == $jenis->id ? 'selected' : '' }}>
+                            {{ $jenis->nama_bantuan }}
+                        </option>
+                    @endforeach
+                </select>
 
-                    <tr>
+                <select name="status">
+                    <option value="">Semua Status</option>
+                    <option value="Menunggu" {{ request('status') == 'Menunggu' ? 'selected' : '' }}>Menunggu</option>
+                    <option value="Diterima" {{ request('status') == 'Diterima' ? 'selected' : '' }}>Diterima</option>
+                    <option value="Ditolak" {{ request('status') == 'Ditolak' ? 'selected' : '' }}>Ditolak</option>
+                </select>
 
-                        <td>
-                            {{ $loop->iteration }}
-                        </td>
+                <button type="submit" class="btn btn-primary">
+                    Cari
+                </button>
 
-                        <td>
-                            {{ $penerima->penduduk->nik ?? '-' }}
-                        </td>
+                <a href="{{ route('penerima-bantuan.index') }}"
+                   class="btn btn-edit">
+                    Reset
+                </a>
 
-                        <td>
-                            <strong>
-                                {{ $penerima->penduduk->nama ?? '-' }}
-                            </strong>
-                        </td>
+            </form>
 
-                        <td>
-                            {{ $penerima->jenisBantuan->nama_bantuan ?? '-' }}
-                        </td>
+            <div class="table-wrapper">
 
-                        <td>
-                            {{ $penerima->tanggal_terima?->format('d-m-Y') ?? '-' }}
-                        </td>
+                <table>
 
-                        <td>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>NIK</th>
+                            <th>Nama Penduduk</th>
+                            <th>Jenis Bantuan</th>
+                            <th>Tanggal Terima</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
 
-                            @if($penerima->status === 'Diterima')
+                    <tbody>
 
-                                <span class="badge diterima">
-                                    Diterima
-                                </span>
+                        @forelse($penerimaBantuans as $penerima)
 
-                            @elseif($penerima->status === 'Ditolak')
+                            <tr>
 
-                                <span class="badge ditolak">
-                                    Ditolak
-                                </span>
+                                <td>
+                                    {{ $penerimaBantuans->firstItem() + $loop->index }}
+                                </td>
 
-                            @else
+                                <td>
+                                    {{ $penerima->penduduk->nik ?? '-' }}
+                                </td>
 
-                                <span class="badge menunggu">
-                                    Menunggu
-                                </span>
+                                <td>
+                                    <strong>
+                                        {{ $penerima->penduduk->nama ?? '-' }}
+                                    </strong>
+                                </td>
 
-                            @endif
+                                <td>
+                                    {{ $penerima->jenisBantuan->nama_bantuan ?? '-' }}
+                                </td>
 
-                        </td>
+                                <td>
+                                    {{ $penerima->tanggal_terima?->format('d-m-Y') ?? '-' }}
+                                </td>
 
-                        <td>
+                                <td>
 
-                            <div class="actions">
+                                    @if($penerima->status === 'Diterima')
+                                        <span class="badge diterima">
+                                            Diterima
+                                        </span>
 
-                                <a href="{{ route('penerima-bantuan.show', $penerima) }}"
-                                   class="btn btn-detail">
-                                    Detail
-                                </a>
+                                    @elseif($penerima->status === 'Ditolak')
+                                        <span class="badge ditolak">
+                                            Ditolak
+                                        </span>
 
-                                <a href="{{ route('penerima-bantuan.edit', $penerima) }}"
-                                   class="btn btn-edit">
-                                    Edit
-                                </a>
+                                    @else
+                                        <span class="badge menunggu">
+                                            Menunggu
+                                        </span>
+                                    @endif
 
-                                <form
-                                    action="{{ route('penerima-bantuan.destroy', $penerima) }}"
-                                    method="POST"
-                                    onsubmit="return confirm('Yakin ingin menghapus data ini?')">
+                                </td>
 
-                                    @csrf
-                                    @method('DELETE')
+                                <td>
 
-                                    <button type="submit"
-                                            class="btn btn-delete">
-                                        Hapus
-                                    </button>
+                                    <div class="actions">
 
-                                </form>
+                                        <a href="{{ route('penerima-bantuan.show', $penerima->id) }}"
+                                           class="btn btn-detail">
+                                            Detail
+                                        </a>
 
-                            </div>
+                                        <a href="{{ route('penerima-bantuan.edit', $penerima->id) }}"
+                                           class="btn btn-edit">
+                                            Edit
+                                        </a>
 
-                        </td>
+                                        <form
+                                            action="{{ route('penerima-bantuan.destroy', $penerima->id) }}"
+                                            method="POST"
+                                            onsubmit="return confirm('Yakin ingin menghapus data penerima ini?')">
 
-                    </tr>
+                                            @csrf
+                                            @method('DELETE')
 
-                @empty
+                                            <button type="submit"
+                                                class="btn btn-delete">
+                                                Hapus
+                                            </button>
 
-                    <tr>
+                                        </form>
 
-                        <td colspan="7"
-                            style="text-align:center; padding:40px; color:#777;">
+                                    </div>
 
-                            Belum ada data penerima bantuan.
+                                </td>
 
-                        </td>
+                            </tr>
 
-                    </tr>
+                        @empty
 
-                @endforelse
+                            <tr>
+                                <td colspan="7"
+                                    style="text-align:center;padding:40px;color:#888;">
 
-                </tbody>
+                                    <div style="font-size:35px;margin-bottom:10px;">
+                                        📭
+                                    </div>
 
-            </table>
+                                    <strong>Belum Ada Data Penerima Bantuan</strong>
+
+                                    <p style="margin-top:7px;">
+                                        Silakan tambahkan data penerima bantuan terlebih dahulu.
+                                    </p>
+
+                                </td>
+                            </tr>
+
+                        @endforelse
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Pagination -->
+
+            <div class="pagination">
+                {{ $penerimaBantuans->links() }}
+            </div>
 
         </div>
 

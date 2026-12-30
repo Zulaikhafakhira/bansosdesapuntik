@@ -1,4 +1,3 @@
- 
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -84,7 +83,7 @@
 
         button {
             width: 100%;
-            padding: 14px;
+            height: 46px;
             background: #087f5b;
             color: white;
             border: none;
@@ -96,6 +95,28 @@
 
         button:hover {
             background: #056b4d;
+        }
+
+        button:disabled {
+            cursor: wait;
+            opacity: .85;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 3px solid rgba(255,255,255,.4);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: putar .8s linear infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes putar {
+            to {
+                transform: rotate(360deg);
+            }
         }
 
         .error {
@@ -137,7 +158,7 @@
         </div>
     @endif
 
-    <form action="{{ route('password.update') }}" method="POST">
+    <form action="{{ route('password.update') }}" method="POST" id="gantiForm">
         @csrf
 
         <input type="hidden" name="token" value="{{ $token }}">
@@ -151,10 +172,34 @@
         <label>Konfirmasi Password</label>
         <input type="password" name="password_confirmation" required placeholder="Ulangi password baru">
 
-        <button type="submit">Simpan Password Baru</button>
+        <button type="submit" id="btnSimpan">Simpan Password Baru</button>
     </form>
 
 </div>
+
+<script>
+const gantiForm = document.getElementById('gantiForm');
+const btnSimpan = document.getElementById('btnSimpan');
+const teksAsli = btnSimpan.innerHTML;
+
+gantiForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    btnSimpan.disabled = true;
+    btnSimpan.innerHTML = '<span class="spinner" role="status" aria-label="Menyimpan"></span>';
+
+    // ditahan 1 detik supaya spinner terlihat
+    setTimeout(function () {
+        gantiForm.submit();
+    }, 1000);
+});
+
+// kembalikan tombol kalau pengguna menekan "Back" di browser
+window.addEventListener('pageshow', function () {
+    btnSimpan.disabled = false;
+    btnSimpan.innerHTML = teksAsli;
+});
+</script>
 
 </body>
 </html>

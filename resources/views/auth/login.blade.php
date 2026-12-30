@@ -195,6 +195,28 @@
             background: #056b4d;
         }
 
+        .btn-login:disabled {
+            cursor: wait;
+            opacity: .85;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.4);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: putar .8s linear infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes putar {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
         .register-text {
             text-align: center;
             margin-top: 24px;
@@ -273,7 +295,7 @@
             @endif
 
 
-            <form action="{{ route('login.process') }}" method="POST">
+            <form action="{{ route('login.process') }}" method="POST" id="loginForm">
                 @csrf
 
                 <div class="form-group">
@@ -340,7 +362,7 @@
                 </div>
 
 
-                <button type="submit" class="btn-login">
+                <button type="submit" class="btn-login" id="btnLogin">
                     Login
                 </button>
 
@@ -379,6 +401,21 @@ function togglePassword() {
         password.type = 'password';
     }
 }
+
+const loginForm = document.getElementById('loginForm');
+const btnLogin = document.getElementById('btnLogin');
+
+// Ganti tulisan "Login" dengan lingkaran berputar saat form dikirim
+loginForm.addEventListener('submit', function () {
+    btnLogin.disabled = true;
+    btnLogin.innerHTML = '<span class="spinner" role="status" aria-label="Memproses"></span>';
+});
+
+// Kembalikan tombol kalau pengguna menekan "Back" di browser
+window.addEventListener('pageshow', function () {
+    btnLogin.disabled = false;
+    btnLogin.textContent = 'Login';
+});
 </script>
 
 </body>
